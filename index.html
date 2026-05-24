@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision Inn | Premium Restaurant & Rooms</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="logo">VISION INN</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#rooms">Rooms</a>
+            <a href="#amenities">Amenities</a>
+            <button class="btn-book" onclick="scrollToBooking()">Book Now</button>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Experience Luxury & Comfort</h1>
+            <p>Welcome to Vision Inn – Where premium hospitality meets local warmth. Perfect for family stays and fine dining.</p>
+            <a href="#rooms" class="btn-gold">Explore Rooms</a>
+        </div>
+    </section>
+
+    <section id="rooms" class="rooms-section">
+        <h2>Our Premium Rooms</h2>
+        <div class="gold-line"></div>
+        <div class="rooms-grid">
+            <div class="room-card">
+                <div class="room-img" style="background-image: url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=600&auto=format&fit=crop');"></div>
+                <div class="room-info">
+                    <h3>Executive Suite</h3>
+                    <p>Perfect for families. Includes King-size bed, AC, Free Wi-Fi, and premium room service.</p>
+                    <div class="room-price">Rs. 8,500 / Night</div>
+                    <button class="btn-select" onclick="selectRoom('Executive Suite (Rs. 8,500)')">Select Room</button>
+                </div>
+            </div>
+            <div class="room-card">
+                <div class="room-img" style="background-image: url('https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=600&auto=format&fit=crop');"></div>
+                <div class="room-info">
+                    <h3>Deluxe Family Room</h3>
+                    <p>Spacious double bedding with modern amenities, beautiful city view, and complementary breakfast.</p>
+                    <div class="room-price">Rs. 12,000 / Night</div>
+                    <button class="btn-select" onclick="selectRoom('Deluxe Family Room (Rs. 12,000)')">Select Room</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+        <div class="booking-container">
+            <h2>Reserve Your Stay</h2>
+            <p>Fill the form below. Your request will be sent directly to our front desk via WhatsApp for instant confirmation.</p>
+            
+            <form id="whatsappForm" onsubmit="sendToWhatsApp(event)">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Selected Room</label>
+                    <input type="text" id="selectedRoom" readonly placeholder="Click 'Select Room' above" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Check-In Date</label>
+                        <input type="date" id="checkin" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Guests</label>
+                        <input type="number" id="guests" min="1" max="10" value="1" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Confirm Booking via WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Vision Inn - Restaurant & Rooms. All Rights Reserved.</p>
+        <div class="ad-placeholder">
+            <span>Special Offer: Contact us for premium city tour packages!</span>
+        </div>
+    </footer>
+
+    <script>
+        function selectRoom(roomName) {
+            document.getElementById('selectedRoom').value = roomName;
+            scrollToBooking();
+        }
+
+        function scrollToBooking() {
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            
+            // Yahan apna WhatsApp నంబర్ likhein (Country code k sath, bina '+' sign k)
+            const whatsappNumber = "923175734972"; 
+            
+            const name = document.getElementById('name').value;
+            const room = document.getElementById('selectedRoom').value;
+            const checkin = document.getElementById('checkin').value;
+            const guests = document.getElementById('guests').value;
+            
+            const message = `*New Booking Request - Vision Inn*%0A%0A` +
+                            `*Name:* ${name}%0A` +
+                            `*Room:* ${room}%0A` +
+                            `*Check-In:* ${checkin}%0A` +
+                            `*Guests:* ${guests}`;
+            
+            const url = `https://wa.me/${whatsappNumber}?text=${message}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
